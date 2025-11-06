@@ -44,12 +44,12 @@ Built using the **MERN stack (MongoDB, Express.js, React.js, Node.js)**, it enab
 
 | Layer | Technology |
 |-------|-------------|
-| **Frontend** | React.js, React Router, Tailwind CSS |
+| **Frontend** | React.js, React Router, CSS |
 | **Backend** | Node.js, Express.js |
 | **Database** | MongoDB (Mongoose) |
-| **Authentication** | JWT, bcrypt |
-| **File Uploads** | Multer (if used) |
-| **Real-Time Updates** | Socket.IO (optional) |
+| **Authentication** | authtoken, bcrypt |
+| **File Uploads** | Multer |
+| **Real-Time Updates** | Socket.IO |
 
 ---
 
@@ -94,3 +94,4 @@ npm install
 
 # Start frontend
 npm start
+

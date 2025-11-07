@@ -1,9 +1,8 @@
 <div align="center">
 
-# <img src="TalentHive Logo Design.png" alt="Logo" width="100" height="100"> TalentHive  
-### 🚀 Smart Job & Internship Portal  
+<img src="TalentHive Logo Design.png" alt="TalentHive Logo" width="200" height="200">  
 
-</div>
+<h2>🚀 TalentHive — Smart Job & Internship Portal</h2>
 
 [![React](https://img.shields.io/badge/Frontend-React.js-61DAFB?logo=react&logoColor=white)](https://reactjs.org)
 [![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?logo=node.js&logoColor=white)](https://nodejs.org)
@@ -11,32 +10,34 @@
 [![Express.js](https://img.shields.io/badge/API-Express.js-000000?logo=express&logoColor=white)](https://expressjs.com)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+</div>
+
 ---
 
 ## 🌟 Overview  
-**TalentHive** is a full-stack job and internship portal that bridges the gap between **job seekers** and **employers**.  
-Built using the **MERN stack (MongoDB, Express.js, React.js, Node.js)**, it enables a smooth workflow — from creating profiles to applying for jobs, scheduling interviews, and managing listings.
+**TalentHive** is a modern full-stack **job and internship portal** designed to connect **job seekers** and **employers** seamlessly.  
+Built using the **MERN stack (MongoDB, Express.js, React.js, Node.js)**, it provides a smooth workflow — from profile creation and job applications to interview scheduling and dashboard management.
 
 ---
 
 ## ✨ Features  
 
 ### 👨‍💼 Job Seekers  
-- Create & update your professional profile  
-- Browse and apply for jobs & internships  
-- Track application statuses  
+- Create and update your professional profile  
+- Browse and apply for jobs or internships  
+- Track application statuses in real time  
 - View scheduled interviews  
 
 ### 🏢 Employers  
-- Post job & internship listings  
-- View and manage applicants  
+- Post and manage job & internship listings  
+- View applicants and shortlist candidates  
 - Schedule and update interviews  
-- Access hiring dashboard  
+- Access an intuitive hiring dashboard  
 
 ### 🛡️ Admins  
-- Manage users (seekers, employers)  
+- Manage all users (seekers and employers)  
 - Approve, edit, or delete job listings  
-- Monitor system activity  
+- Monitor platform activity efficiently  
 
 ---
 
@@ -53,21 +54,19 @@ Built using the **MERN stack (MongoDB, Express.js, React.js, Node.js)**, it enab
 
 ---
 
-
----
-
 ## ⚙️ Installation Guide  
 
 ### 🖥️ Prerequisites  
-Make sure you have installed:  
+Ensure the following are installed on your system:  
 - [Node.js](https://nodejs.org/) (v18 or higher)  
-- [MongoDB](https://www.mongodb.com/) or MongoDB Atlas account  
+- [MongoDB](https://www.mongodb.com/) or [MongoDB Atlas](https://www.mongodb.com/atlas) account  
 - [Git](https://git-scm.com/)  
 
 ---
 
 ### 🔧 Backend Setup  
 
+```bash
 # Clone the repository
 git clone https://github.com/omkarkinlekar/TalentHive.git
 cd TalentHive/backend
@@ -82,11 +81,11 @@ JWT_SECRET=<your_secret_key>
 
 # Start backend server
 npm run dev
-
+```
 ---
 
 ### 🔧 Frontend Setup
-
+```bash
 cd ../frontend
 
 # Install dependencies
@@ -94,6 +93,7 @@ npm install
 
 # Start frontend
 npm start
+```
 
 
 

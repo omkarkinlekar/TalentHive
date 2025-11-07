@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💼 TalentHive  
+# <img src="" alt="Logo" width="100" height="100"> TalentHive  
 ### 🚀 Smart Job & Internship Portal  
 
 </div>
@@ -94,4 +94,5 @@ npm install
 
 # Start frontend
 npm start
+
 

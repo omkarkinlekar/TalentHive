@@ -19,6 +19,21 @@ router.get("/", async (req, res) => {
   }
 });
 
+// Get all jobs posted by an employer
+router.get("/employer/:employerId", async (req, res) => {
+  try {
+    const { employerId } = req.params;
+    console.log("employer job route",employerId)
+    const jobs = await Job.find({ postedBy: employerId , isDeleted: false});
+    console.log(jobs)
+    res.json(jobs);
+  } catch (err) {
+    console.error("Error fetching employer jobs:", err);
+    res.status(500).json({ message: "Server error fetching employer jobs" });
+  }
+});
+
+
 router.post("/byIds", async (req, res) => {
   try {
     const { jobIds } = req.body;

@@ -46,6 +46,28 @@ function Login() {
         window.dispatchEvent(new Event("login-state-change")); // ✅ ADDED
 
         alert(`Welcome back, ${data.user.name}!`);
+        try {
+          let profileResponse;
+          if (data.user.role === "Job Seeker") {
+            profileResponse = await fetch(`http://localhost:5000/api/jobseeker/${data.user._id}`);
+          } else if (data.user.role === "Employer") {
+            profileResponse = await fetch(`http://localhost:5000/api/employer/${data.user._id}`);
+          }
+
+          const profileData = await profileResponse.json();
+
+          // ✅ Update sessionStorage with profile picture (if exists)
+          if (profileData && !profileData.message && profileData.profilePicture) {
+            const updatedData = {
+              ...loginData,
+              profilePic: profileData.profilePicture,
+            };
+            sessionStorage.setItem("loginData", JSON.stringify(updatedData));
+            window.dispatchEvent(new Event("login-state-change")); // ✅ Notify Navbar to update
+          }
+        } catch (err) {
+          console.error("Error fetching profile picture after login:", err);
+        }
         navigate("/dashboard");
       } else {
         alert(data.message || "Login failed");
@@ -72,9 +94,48 @@ function Login() {
       if (res.ok) {
         const loginData = {id: data.user._id,name: data.user.name, email: data.user.email, timestamp: Date.now(),role: data.user.role};
         sessionStorage.setItem("loginData", JSON.stringify(loginData));
+        console.log("✅ Session saved:", JSON.parse(sessionStorage.getItem("loginData")));
         window.dispatchEvent(new Event("login-state-change")); // ✅ ADDED
 
         alert(`Welcome back, ${data.user.name}!`);
+        try {
+          let profileResponse;
+          if (data.user.role === "Job Seeker") {
+            profileResponse = await fetch(`http://localhost:5000/api/jobseeker/${data.user._id}`);
+          } else if (data.user.role === "Employer") {
+            profileResponse = await fetch(`http://localhost:5000/api/jobs/employer/${data.user._id}`);
+          }
+
+          const profileData = await profileResponse.json();
+          console.log(profileData)
+
+          // ✅ Update sessionStorage with profile picture (if exists)
+          if (Array.isArray(profileData) && profileData.length > 0) {
+            const logo = profileData[0].logo;
+
+            const updatedData = {
+              ...loginData,
+              profilePic: logo,
+            };
+            console.log("updated session",updatedData)
+            sessionStorage.setItem("loginData", JSON.stringify(updatedData));
+            console.log("✅ Session updated with profile pic:", JSON.parse(sessionStorage.getItem("loginData")));
+            sessionStorage.setItem("loginData", JSON.stringify(updatedData));
+            setTimeout(() => window.dispatchEvent(new Event("login-state-change")), 50);
+          } else{
+            const updatedData = {
+              ...loginData,
+              profilePic: profileData.profilePicture,
+            };
+            console.log("updated session",updatedData)
+            sessionStorage.setItem("loginData", JSON.stringify(updatedData));
+            console.log("✅ Session updated with profile pic:", JSON.parse(sessionStorage.getItem("loginData")));
+            sessionStorage.setItem("loginData", JSON.stringify(updatedData));
+            setTimeout(() => window.dispatchEvent(new Event("login-state-change")), 50);
+          }
+        } catch (err) {
+          console.error("Error fetching profile picture after login:", err);
+        }
         navigate("/dashboard");
       } else {
         alert(data.message || "Google login failed");

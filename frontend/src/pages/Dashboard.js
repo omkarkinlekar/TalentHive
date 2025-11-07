@@ -72,23 +72,44 @@ function Dashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // const fetchJobs = async () => {
+  //   setIsLoading(true);
+  //   try {
+  //     const res = await fetch("/api/jobs");
+  //     if (!res.ok) throw new Error("Failed to fetch jobs");
+  //     const data = await res.json();
+  //     if (!data || data.length === 0) {
+  //       setJobs([]);   // explicitly store an empty array
+  //       return;
+  //     }
+  //     setJobs(data);
+  //   } catch (err) {
+  //     console.error(err);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
   const fetchJobs = async () => {
-    setIsLoading(true);
-    try {
-      const res = await fetch("/api/jobs");
-      if (!res.ok) throw new Error("Failed to fetch jobs");
-      const data = await res.json();
-      if (!data || data.length === 0) {
-        setJobs([]);   // explicitly store an empty array
-        return;
-      }
-      setJobs(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setIsLoading(false);
+  setIsLoading(true);
+  try {
+    let url = "/api/jobs";
+    if (role === "Employer" && userId) {
+      // only fetch jobs posted by this employer
+      url = `http://localhost:5000/api/jobs/employer/${userId}`;
     }
-  };
+
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Failed to fetch jobs");
+    const data = await res.json();
+
+    setJobs(Array.isArray(data) ? data : []);
+  } catch (err) {
+    console.error("Error fetching jobs:", err);
+    setJobs([]);
+  } finally {
+    setIsLoading(false);
+  }
+};
 
   useEffect(() => {
     const fetchApplications = async () => {

@@ -21,14 +21,20 @@ function Navbar() {
 
   //storage listener
   useEffect(() => {
-    function syncUser() {
-      const storedUser = JSON.parse(sessionStorage.getItem("loginData"));
-      setUser(storedUser);
-    }
+  const syncUser = () => {
+    const storedUser = JSON.parse(sessionStorage.getItem("loginData"));
+    // Force re-render by setting a new object reference
+    setUser(storedUser ? { ...storedUser } : null);
+  };
 
-    window.addEventListener("login-state-change", syncUser);
-    return () => window.removeEventListener("login-state-change", syncUser);
-  }, []);
+  window.addEventListener("login-state-change", syncUser);
+
+  // Run once when Navbar mounts
+  syncUser();
+
+  return () => window.removeEventListener("login-state-change", syncUser);
+}, []);
+
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -67,18 +73,34 @@ function Navbar() {
   const [hasProfile, setHasProfile] = useState(false);
 
   useEffect(() => {
-    const savedData = JSON.parse(sessionStorage.getItem("loginData") || "{}");
-    if (savedData?.role === "Job Seeker") {
-      fetch(`http://localhost:5000/api/jobseeker/${savedData?.id}`)
-        .then((res) => res.json())
-        .then((data) => setHasProfile(data && !data.message))
-        .catch(() => setHasProfile(false));
-    } else {
-      fetch(`http://localhost:5000/api/employer/${savedData?.id}`)
-        .then((res) => res.json())
-        .then((data) => setHasProfile(data && !data.message))
-        .catch(() => setHasProfile(false));
-    }
+    const checkProfile = async () => {
+      const savedData = JSON.parse(sessionStorage.getItem("loginData") || "{}");
+      if (!savedData?.id || !savedData?.role) return;
+
+      try {
+        let res;
+        if (savedData.role === "Job Seeker") {
+          res = await fetch(`http://localhost:5000/api/jobseeker/${savedData.id}`);
+        } else {
+          res = await fetch(`http://localhost:5000/api/employer/${savedData.id}`);
+        }
+
+        const data = await res.json();
+        setHasProfile(data && !data.message);
+      } catch (err) {
+        console.error("Profile check failed:", err);
+        setHasProfile(false);
+      }
+    };
+
+    // ✅ Run once when Navbar mounts
+    checkProfile();
+
+    // ✅ Re-run whenever sessionStorage changes (e.g. after profile creation)
+    const handleLoginStateChange = () => checkProfile();
+    window.addEventListener("login-state-change", handleLoginStateChange);
+
+    return () => window.removeEventListener("login-state-change", handleLoginStateChange);
   }, []);
 
   return (

@@ -8,7 +8,7 @@ const router = express.Router();
 router.get("/:userId", async (req, res) => {
   try {
     const jobSeeker = await JobSeeker.findOne({ userId: req.params.userId });
-    console.log(jobSeeker)
+    console.log("from job seekers route",jobSeeker)
     if (!jobSeeker) return res.status(404).json({ message: "Profile not found" });
     res.json(jobSeeker);
   } catch (err) {

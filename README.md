@@ -94,4 +94,3 @@ npm install
 
 # Start frontend
 npm start
-

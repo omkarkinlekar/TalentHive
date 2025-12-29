@@ -167,7 +167,6 @@ function ScheduleInterview() {
           String(i.candidateId?._id || i.candidateId) === String(userId)
       );
 
-
   const myJobs = jobs.filter(
     (job) => String(job.postedBy) === String(userId)
   );

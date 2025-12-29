@@ -326,11 +326,11 @@ function Jobs() {
     outline: "none",
     fontSize: 14,
   };
+
   const isExpired = (job) => {
-  if (!job?.DueOn) return false;
-  return new Date(job.DueOn) < new Date();
-};
-;
+    if (!job?.DueOn) return false;
+    return new Date(job.DueOn) < new Date();
+  };
 
   return (
     <>
@@ -436,6 +436,7 @@ function Jobs() {
                         }}
                       >
                         {isExpired(job)
+
                           ? "Expired ❌"
                           : appliedJobs.has(job._id)
                           ? "Applied ✅"

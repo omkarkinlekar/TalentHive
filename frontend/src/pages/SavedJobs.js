@@ -96,7 +96,7 @@ function SavedJobs() {
                         (new Date(job.DueOn) - new Date()) / (1000 * 60 * 60 * 24)
                     );
                     const isExpired = daysLeft < 0;
-                    const hasApplied = appliedJobs.includes(job._id); // ✅ Check if user already applied
+                    const hasApplied = appliedJobs.includes(job._id); // Check if user already applied
 
                     // Determine text
                     const daysLeftText = isExpired
@@ -109,7 +109,7 @@ function SavedJobs() {
                         <div key={job._id} className="saved-item"
                           onClick={() => {
                             if (!hasApplied && !isExpired) {
-                              // 👇 Redirect to Jobs page with job ID
+                              //  Redirect to Jobs page with job ID
                               navigate(`/jobs`);
                             }
                           }}
@@ -129,7 +129,7 @@ function SavedJobs() {
                             </div>
                         </div>
 
-                        {/* ✅ Always show pill, but with different text for applied/not applied */}
+                        {/*  Always show pill, but with different text for applied/not applied */}
                         <div
                             className="pill"
                             style={{

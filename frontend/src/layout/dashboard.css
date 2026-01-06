@@ -614,7 +614,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   scroll-behavior: smooth;
   gap: 14px;
   padding-top: 12px;
-  scroll-snap-type: x mandatory; /* 👈 snap scroll horizontally */
+  scroll-snap-type: x mandatory; /*  snap scroll horizontally */
 }
 
 .interview-box {
@@ -626,7 +626,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   display: flex;
   align-items: center;
   gap: 10px;
-  scroll-snap-align: start; /* 👈 each box snaps into place */
+  scroll-snap-align: start; /*  each box snaps into place */
 }
 
 .interview-box:hover {

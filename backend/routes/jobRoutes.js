@@ -8,7 +8,7 @@ import { sendNotification } from "../server.js";
 
 const router = express.Router();
 
-// ✅ GET all jobs
+// GET all jobs
 router.get("/", async (req, res) => {
   try {
     const jobs = await Job.find({ isDeleted: false }); 
@@ -50,7 +50,7 @@ router.post("/byIds", async (req, res) => {
   }
 });
 
-// ✅ CREATE a job
+// CREATE a job
 router.post("/", auth, async (req, res) => {
   try {
     const {
@@ -84,7 +84,7 @@ router.post("/", auth, async (req, res) => {
       qualification,
       responsibilities,
       DueOn,
-      postedBy: req.userId, // ✅ Auto fetch from JWT middleware
+      postedBy: req.userId, //  Auto fetch from JWT middleware
     });
 
     await newJob.save();
@@ -95,26 +95,26 @@ router.post("/", auth, async (req, res) => {
   }
 });
 
-// ✅ DELETE a job (only by the employer who posted it)
+// DELETE a job (only by the employer who posted it)
 router.delete("/:jobId", auth, async (req, res) => {
   try {
     const jobId = req.params.jobId;
 
-    // 1️⃣ Find the job
+    // Find the job
     const job = await Job.findById(jobId);
     if (!job) return res.status(404).json({ message: "Job not found" });
 
-    // 2️⃣ Verify employer
+    // Verify employer
     if (job.postedBy.toString() !== req.userId)
       return res.status(403).json({ message: "Unauthorized: you can only delete your own jobs" });
 
-    // 3️⃣ Soft delete job
+    // Soft delete job
     await Job.findByIdAndUpdate(jobId, { isDeleted: true }, { new: true });
 
-    // 4️⃣ Find all applicants for this job
+    // Find all applicants for this job
     const applications = await Application.find({ jobId }).populate("userId", "name email");
 
-    // 5️⃣ Notify each applicant that job was removed
+    // Notify each applicant that job was removed
     for (const app of applications) {
       const notif = await Notification.create({
         userId: app.userId._id,
@@ -125,7 +125,7 @@ router.delete("/:jobId", auth, async (req, res) => {
       sendNotification(app.userId._id, notif);
     }
 
-    // 6️⃣ Optional: Notify employer
+    // Optional: Notify employer
     const employerNotif = await Notification.create({
       userId: req.userId,
       title: `Job Listing Removed`,
@@ -133,7 +133,7 @@ router.delete("/:jobId", auth, async (req, res) => {
     });
     sendNotification(req.userId, employerNotif);
 
-    // 7️⃣ Respond success
+    // Respond success
     res.json({
       message: "Job Listing deleted successfully and applicants notified",
       totalApplicants: applications.length,

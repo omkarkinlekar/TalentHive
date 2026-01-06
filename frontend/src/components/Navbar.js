@@ -15,7 +15,7 @@ function Navbar() {
   // Load user from sessionStorage
   useEffect(() => {
     const storedUser = JSON.parse(sessionStorage.getItem("loginData"));
-    console.log("Loaded user from sessionStorage:", storedUser); // <--- ✅ check here
+    console.log("Loaded user from sessionStorage:", storedUser); // <--- check here
     if (storedUser) setUser(storedUser);
   }, []);
 
@@ -49,7 +49,7 @@ function Navbar() {
 
   // Logout
   const handleLogout = () => {
-    sessionStorage.removeItem("loginData"); // ✅ changed to sessionStorage
+    sessionStorage.removeItem("loginData"); // changed to sessionStorage
     window.dispatchEvent(new Event("login-state-change"));
     setUser(null);
     navigate("/login");
@@ -93,10 +93,10 @@ function Navbar() {
       }
     };
 
-    // ✅ Run once when Navbar mounts
+    // Run once when Navbar mounts
     checkProfile();
 
-    // ✅ Re-run whenever sessionStorage changes (e.g. after profile creation)
+    // Re-run whenever sessionStorage changes (e.g. after profile creation)
     const handleLoginStateChange = () => checkProfile();
     window.addEventListener("login-state-change", handleLoginStateChange);
 
@@ -226,7 +226,7 @@ function Navbar() {
                     const userId = savedData?.id;
 
                     if (role === "Employer") {
-                      // 👇 Employers always go to their profile
+                      // Employers always go to their profile
                       try {
                         // Try fetching their existing profile
                         const response = await fetch(`http://localhost:5000/api/employer/${userId}`);

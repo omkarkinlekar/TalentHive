@@ -113,7 +113,7 @@ router.put("/update-status/:applicationId", auth, async (req, res) => {
     const app = await Application.findById(req.params.applicationId).populate("jobId");
     if (!app) return res.status(404).json({ message: "Application not found" });
 
-    // ✅ FIXED HERE
+    // FIXED HERE
     if (app.jobId.postedBy.toString() !== req.userId.toString()) {
       return res.status(403).json({ message: "Not allowed" });
     }

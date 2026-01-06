@@ -31,7 +31,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// ✅ Get Employer profile by userId
+// Get Employer profile by userId
 // routes/employerRoutes.js
 router.get("/:userId", async (req, res) => {
   try {
@@ -46,7 +46,7 @@ router.get("/:userId", async (req, res) => {
 });
 
 
-// ✅ Update Employer profile
+// Update Employer profile
 router.put("/:userId", async (req, res) => {
   try {
     const updated = await Employer.findOneAndUpdate(

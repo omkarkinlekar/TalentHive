@@ -198,7 +198,7 @@ function ScheduleInterview() {
         <main className="dashboard-container">
           <h1 style={{ color: "#f8fafc" }}>Schedule Interview</h1>
 
-          {/* 🟢 EMPLOYER VIEW */}
+          {/* EMPLOYER VIEW */}
           {role === "Employer" ? (
             <>
               <form
@@ -341,7 +341,7 @@ function ScheduleInterview() {
                     displayImage = candidateProfile?.profilePicture || "https://i.pravatar.cc/60";
                     displayName = candidateProfile?.fullName || int.candidateName || "Candidate";
 
-                    // ✅ ADD RETURN HERE
+                    // ADD RETURN HERE
                     return (
                       <div
                         key={int._id}
@@ -401,7 +401,7 @@ function ScheduleInterview() {
               </div>
             </>
           ) : (
-            // 🟦 JOB SEEKER VIEW
+            // JOB SEEKER VIEW
             <div
               className="card"
               style={{

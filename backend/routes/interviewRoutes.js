@@ -5,7 +5,7 @@ const router = express.Router();
 
 import mongoose from "mongoose";
 
-// 🟢 GET — Fetch interviews for a user (either employer or candidate)
+// GET — Fetch interviews for a user (either employer or candidate)
 router.get("/:userId", async (req, res) => {
   const { userId } = req.params;
   console.log("userId interview",userId)
@@ -29,7 +29,7 @@ router.get("/:userId", async (req, res) => {
 });
 
 
-// 🟢 POST — Schedule a new interview
+// POST — Schedule a new interview
 router.post("/", async (req, res) => {
   try {
     const {
@@ -65,7 +65,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// 🟠 DELETE — Remove interview by ID
+// DELETE — Remove interview by ID
 router.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;

@@ -25,15 +25,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ✅ Create HTTP server (instead of app.listen)
+//  Create HTTP server (instead of app.listen)
 const server = http.createServer(app);
 
-// ✅ Setup Socket.IO server
+//  Setup Socket.IO server
 const io = new Server(server, {
   cors: { origin: "*" },
 });
 
-// ✅ Track connected users
+//  Track connected users
 io.on("connection", (socket) => {
   console.log("User connected:", socket.id);
 
@@ -47,7 +47,7 @@ io.on("connection", (socket) => {
   });
 });
 
-// ✅ Export function to send notification
+//  Export function to send notification
 export const sendNotification = (userId, notification) => {
   for (let [id, socket] of io.of("/").sockets) {
     if (socket.userId == userId.toString()) {
@@ -56,7 +56,7 @@ export const sendNotification = (userId, notification) => {
   }
 };
 
-// ✅ MongoDB connection
+//  MongoDB connection
 mongoose
   .connect(process.env.MONGO_URI, {
     useNewUrlParser: true,
@@ -65,7 +65,7 @@ mongoose
   .then(() => console.log("✅ MongoDB connected"))
   .catch((err) => console.error("❌ MongoDB connection error:", err));
 
-// ✅ Seed and Routes
+//  Seed and Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/apply",applyRoutes);
@@ -79,7 +79,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const uploadsDir = path.join(__dirname, "uploads");
 
-// ✅ Create uploads folder if it doesn't exist
+//  Create uploads folder if it doesn't exist
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir);
   console.log("📁 Created uploads directory");
@@ -89,7 +89,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 // upload route
 app.use("/api/upload", uploadRoutes);
 
-// ✅ Start server (Socket + Express together)
+//  Start server (Socket + Express together)
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
 

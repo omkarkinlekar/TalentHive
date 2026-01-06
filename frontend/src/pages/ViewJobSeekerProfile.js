@@ -7,7 +7,7 @@ import Footer from "../components/Footer";
 import "../layout/dashboard.css";
 
 function ViewJobSeekerProfile() {
-  const { id } = useParams(); // 👈 from /jobseeker-profile/:id
+  const { id } = useParams(); // from /jobseeker-profile/:id
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -159,7 +159,7 @@ function ViewJobSeekerProfile() {
                 style={{
                     color: "#3b82f6",
                     fontWeight: "600",
-                    textDecoration: "none", // 🔹 removed underline
+                    textDecoration: "none", //  removed underline
                 }}
                 onMouseOver={(e) => (e.target.style.textDecoration = "underline")}
                 onMouseOut={(e) => (e.target.style.textDecoration = "none")}

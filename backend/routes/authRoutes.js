@@ -1,8 +1,8 @@
-// ✅ Signup Route with Welcome Email
+// Signup Route with Welcome Email
 import express from "express";
 import bcrypt from "bcryptjs";
 import User from "../models/User.js";
-import { sendWelcomeEmail } from "../sendMail.js"; // ✅ Import the email sender
+import { sendWelcomeEmail } from "../sendMail.js"; // Import the email sender
 import { OAuth2Client } from "google-auth-library";
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 const router = express.Router();
@@ -27,7 +27,7 @@ router.post("/signup", async (req, res) => {
 
     await newUser.save();
 
-    // ✉️ Send styled welcome email
+    // Send styled welcome email
     await sendWelcomeEmail(email, name || "User");
 
     res.status(201).json({
@@ -41,13 +41,13 @@ router.post("/signup", async (req, res) => {
 });
 
 
-// ✅ Google Login Route
+// Google Login Route
 router.post("/google-login", async (req, res) => {
   try {
     const { token } = req.body;
     if (!token) return res.status(400).json({ message: "Missing token" });
 
-    // 🔹 Verify token using Google API
+    // Verify token using Google API
     const ticket = await client.verifyIdToken({
       idToken: token,
       audience: process.env.GOOGLE_CLIENT_ID,
@@ -56,13 +56,13 @@ router.post("/google-login", async (req, res) => {
     const payload = ticket.getPayload();
     const { email, name } = payload;
 
-    // 🔍 Check if user exists in your MongoDB
+    // Check if user exists in your MongoDB
     const existingUser = await User.findOne({ email });
     if (!existingUser) {
       return res.status(404).json({ message: "User not registered" });
     }
 
-    // ✅ If user exists, return success and user data
+    // If user exists, return success and user data
     res.status(200).json({
       message: "Google login successful",
       user: existingUser,
@@ -74,7 +74,7 @@ router.post("/google-login", async (req, res) => {
 });
 
 
-// ✅ Login Route
+// Login Route
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -94,7 +94,7 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// ✅ Get User Info by ID
+// Get User Info by ID
 router.get("/:id", async (req, res) => {
   try {
     const user = await User.findById(req.params.id).select("-password"); // hide password

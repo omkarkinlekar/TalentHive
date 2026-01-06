@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💼 TalentHive  
+# TalentHive  
 ### 🚀 Smart Job & Internship Portal  
 
 </div>

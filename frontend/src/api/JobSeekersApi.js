@@ -1,13 +1,13 @@
 const JOBSEEKER_API = "http://localhost:5000/api/jobseeker";
-const USER_API = "http://localhost:5000/api/auth"; // 👈 For main User model
+const USER_API = "http://localhost:5000/api/auth"; //  For main User model
 
-// ✅ Get JobSeeker profile (extended info)
+//  Get JobSeeker profile (extended info)
 export const getUserProfile = async (id) => {
   const res = await fetch(`${JOBSEEKER_API}/${id}`);
   return res.json();
 };
 
-// ✅ Update JobSeeker profile
+//  Update JobSeeker profile
 export const updateUserProfile = async (id, data) => {
   const res = await fetch(`${JOBSEEKER_API}/${id}`, {
     method: "PUT",
@@ -17,7 +17,7 @@ export const updateUserProfile = async (id, data) => {
   return res.json();
 };
 
-// ✅ Create new JobSeeker profile
+// Create new JobSeeker profile
 export const createUserProfile = async (data) => {
   const res = await fetch(JOBSEEKER_API, {
     method: "POST",
@@ -27,7 +27,7 @@ export const createUserProfile = async (data) => {
   return res.json();
 };
 
-// ✅ Get main User info (from /models/User.js)
+// Get main User info (from /models/User.js)
 export const getUserInfo = async (id) => {
   const res = await fetch(`${USER_API}/${id}`);
   if (!res.ok) {

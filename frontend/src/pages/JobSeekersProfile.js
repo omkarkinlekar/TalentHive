@@ -35,7 +35,7 @@ function JobSeekersProfile() {
 
   const navigate = useNavigate();
 
-  // ✅ Fetch main user info + JobSeeker profile
+  // Fetch main user info + JobSeeker profile
   useEffect(() => {
     if (!userId) return;
 
@@ -62,7 +62,7 @@ function JobSeekersProfile() {
               ? profile.skills.split(",").map((s) => s.trim())
               : [],
           }));
-           // ✅ Inside fetchProfileData (after setting user)
+           // Inside fetchProfileData (after setting user)
           sessionStorage.setItem("loginData", JSON.stringify({
             ...savedData,
             name: userData?.name || "",
@@ -97,11 +97,11 @@ function JobSeekersProfile() {
     fetchProfileData();
   }, [userId]);
 
-  // ✅ Input handlers
+  // Input handlers
   const handleChange = (e) =>
     setUser({ ...user, [e.target.name]: e.target.value });
 
-  // ✅ Upload profile image
+  // Upload profile image
   const handleImageChange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -114,7 +114,7 @@ function JobSeekersProfile() {
     }
   };
 
-  // ✅ Upload resume
+  // Upload resume
   const handleResumeUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -127,8 +127,8 @@ function JobSeekersProfile() {
     }
   };
 
-  // ✅ Save or Create profile
-  // ✅ Save or Create profile
+  // Save or Create profile
+  // Save or Create profile
 const handleSave = async () => {
   // Client-side validation before saving
   const requiredFields = [
@@ -366,7 +366,7 @@ const handleSave = async () => {
   );
 }
 
-// ✅ Styles
+// Styles
 const inputStyle = {
   width: "100%",
   marginTop: "10px",

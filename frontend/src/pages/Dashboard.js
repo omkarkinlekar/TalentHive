@@ -54,7 +54,7 @@ function Dashboard() {
       try {
         const res = await fetch(`http://localhost:5000/api/interview/${userId}`);
         const data = await res.json();
-        console.log("Fetched interview data:", data); // 👈 Check this
+        console.log("Fetched interview data:", data); //  Check this
         setUpcomingInterviews(data || []);
         if (data?.length > 0) setCurrentDate(data[0].date);
       } catch (err) {
@@ -413,12 +413,12 @@ function Dashboard() {
                       displayImage =
                         item.companyLogo ||
                         item.jobLogo ||
-                        item.jobId?.logo ||               // 🟢 add this line
+                        item.jobId?.logo ||               //  add this line
                         "https://via.placeholder.com/60";
                       displayName =
                         item.company ||
                         item.companyName ||
-                        item.jobId?.company ||            // 🟢 add this line
+                        item.jobId?.company ||            //  add this line
                         "Company";
                     }
                     return (

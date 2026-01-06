@@ -7,10 +7,10 @@ function Login() {
   const navigate = useNavigate();
   const SESSION_TIMEOUT = 10 * 60 * 1000; // 10 minutes
 
-  // 🔹 Check for saved session and expiry
+  // Check for saved session and expiry
   useEffect(() => {
     const savedData = JSON.parse(sessionStorage.getItem("loginData"));
-    window.dispatchEvent(new Event("login-state-change")); // ✅ keep if you want sync on reload
+    window.dispatchEvent(new Event("login-state-change")); // keep if you want sync on reload
 
     if (savedData) {
       const isExpired = Date.now() - savedData.timestamp > SESSION_TIMEOUT;
@@ -23,11 +23,11 @@ function Login() {
     }
   }, []);
 
-  // 🔹 Login form states
+  //  Login form states
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  // 🔹 Normal login handler
+  //  Normal login handler
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -43,7 +43,7 @@ function Login() {
       if (response.ok) {
         const loginData = {id: data.user._id,name: data.user.name, email: data.user.email, timestamp: Date.now(), role: data.user.role};
         sessionStorage.setItem("loginData", JSON.stringify(loginData));
-        window.dispatchEvent(new Event("login-state-change")); // ✅ ADDED
+        window.dispatchEvent(new Event("login-state-change")); // ADDED
 
         alert(`Welcome back, ${data.user.name}!`);
         try {
@@ -56,14 +56,14 @@ function Login() {
 
           const profileData = await profileResponse.json();
 
-          // ✅ Update sessionStorage with profile picture (if exists)
+          // Update sessionStorage with profile picture (if exists)
           if (profileData && !profileData.message && profileData.profilePicture) {
             const updatedData = {
               ...loginData,
               profilePic: profileData.profilePicture,
             };
             sessionStorage.setItem("loginData", JSON.stringify(updatedData));
-            window.dispatchEvent(new Event("login-state-change")); // ✅ Notify Navbar to update
+            window.dispatchEvent(new Event("login-state-change")); // Notify Navbar to update
           }
         } catch (err) {
           console.error("Error fetching profile picture after login:", err);
@@ -78,7 +78,7 @@ function Login() {
     }
   };
 
-  // 🔹 Google login success handler
+  // Google login success handler
   const handleGoogleSuccess = async (credentialResponse) => {
     try {
       const token = credentialResponse.credential;
@@ -109,7 +109,7 @@ function Login() {
           const profileData = await profileResponse.json();
           console.log(profileData)
 
-          // ✅ Update sessionStorage with profile picture (if exists)
+          // Update sessionStorage with profile picture (if exists)
           if (Array.isArray(profileData) && profileData.length > 0) {
             const logo = profileData[0].logo;
 
@@ -146,7 +146,7 @@ function Login() {
     }
   };
 
-  // 🔹 Google login failure handler
+  // Google login failure handler
   const handleGoogleError = () => {
     alert("Google sign-in failed. Please try again.");
   };

@@ -25,7 +25,7 @@ function Signup() {
   const [password, setPassword] = useState(saved?.password || "");
   const [role, setRole] = useState(saved?.role || "Job Seeker");
 
-  // 🧠 Save form data + timestamp to sessionStorage whenever it changes
+  // Save form data + timestamp to sessionStorage whenever it changes
   useEffect(() => {
     const data = {
       name,
